@@ -29,7 +29,7 @@
   <!-- Sticky Top Header -->
   <header class="sticky top-0 z-30 bg-white shadow-sm border-b border-gray-200">
     <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2">
-      <button onclick="setView('store')" class="flex items-center gap-2 shrink-0 text-left">
+      <button type="button" onclick="setView('store')" class="flex items-center gap-2 shrink-0 text-left">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff3b00] to-[#ff8a00] text-white font-black flex items-center justify-center text-base shadow-sm">
           R
         </div>
@@ -46,12 +46,12 @@
         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">🔍</span>
       </div>
 
-      <button onclick="toggleLang()" id="langBtn"
+      <button type="button" onclick="toggleLang()" id="langBtn"
         class="px-2.5 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-extrabold text-[#111827] shrink-0">
         हिंदी
       </button>
 
-      <button onclick="openCart()"
+      <button type="button" onclick="openCart()"
         class="relative px-3 py-1.5 rounded-full bg-[#e62e04] hover:bg-[#cc2900] text-white text-xs font-black flex items-center gap-1 shrink-0 shadow-sm">
         <span>🛒</span>
         <span id="cartCountHeader" class="bg-white text-[#e62e04] rounded-full px-1.5 py-0.5 text-[10px] font-black">0</span>
@@ -90,7 +90,7 @@
           Groceries, cold-pressed oils, spices &amp; combos in English or Hindi.
         </p>
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <button onclick="addQuickSampleAndOpenCart()"
+          <button type="button" onclick="addQuickSampleAndOpenCart()"
             class="px-4 py-2 rounded-full bg-white text-[#e62e04] hover:bg-orange-50 font-black text-xs sm:text-sm shadow-sm">
             ⚡ Quick Test Order
           </button>
@@ -156,9 +156,9 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <div onclick="handleSecretOwnerTap()" class="cursor-pointer select-none">
             <h2 class="text-lg font-extrabold">My Orders / मेरे ऑर्डर</h2>
-            <p class="text-xs text-gray-500">Track order status or cancel before packing starts.</p>
+            <p class="text-xs text-gray-500">Track order status or tap 5x for Owner Console.</p>
           </div>
-          <button onclick="setView('store')" class="px-3 py-1.5 rounded-full bg-[#e62e04] text-white text-xs font-bold">
+          <button type="button" onclick="setView('store')" class="px-3 py-1.5 rounded-full bg-[#e62e04] text-white text-xs font-bold">
             + Shop More
           </button>
         </div>
@@ -166,7 +166,7 @@
         <div class="flex gap-2 mb-3">
           <input id="lookupPhoneInput" type="tel" placeholder="Filter by phone (e.g. +917366856407)"
             class="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#e62e04]" />
-          <button onclick="renderOrders()" class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold">
+          <button type="button" onclick="renderOrders()" class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold">
             Filter
           </button>
         </div>
@@ -203,11 +203,11 @@
             </select>
             <input id="ownerScanInput" type="text" placeholder="Scan / enter Order ID (e.g. RRM-...)"
               class="rounded-xl border border-gray-300 px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-[#e62e04]" />
-            <button onclick="markScannedOrderPacked()"
+            <button type="button" onclick="markScannedOrderPacked()"
               class="px-3 py-1.5 rounded-xl bg-[#e62e04] text-white text-xs font-bold whitespace-nowrap">
               ✓ Mark Packed
             </button>
-            <button onclick="lockOwnerConsole()"
+            <button type="button" onclick="lockOwnerConsole()"
               class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-700 text-xs font-bold">
               Lock
             </button>
@@ -227,8 +227,8 @@
       <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Enter PIN"
         class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#e62e04]" />
       <div class="flex gap-2">
-        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-xs font-bold">Cancel</button>
-        <button onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-[#e62e04] text-white text-xs font-extrabold">Unlock</button>
+        <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-[#e62e04] text-white text-xs font-extrabold">Unlock</button>
       </div>
     </div>
   </div>
@@ -238,7 +238,7 @@
     <div class="bg-white w-full sm:max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       <div class="px-4 py-3 bg-[#111827] text-white flex items-center justify-between shrink-0">
         <div class="font-bold text-base">🛒 Shopping Cart &amp; Checkout</div>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">
+        <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">
           ✕
         </button>
       </div>
@@ -300,7 +300,7 @@
               class="w-full rounded-lg border border-orange-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
           </div>
 
-          <button onclick="placeOrder()" id="placeOrderBtn"
+          <button type="button" onclick="placeOrder()" id="placeOrderBtn"
             class="w-full py-3 rounded-full bg-[#e62e04] hover:bg-[#cc2900] text-white font-extrabold text-sm shadow">
             Place Order Now
           </button>
@@ -312,19 +312,19 @@
   <!-- Customer-Friendly 4-Tab Bottom Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
     <div class="max-w-6xl mx-auto grid grid-cols-4 text-center py-1.5 text-[11px] font-bold">
-      <button onclick="setView('store')" id="nav-store" class="flex flex-col items-center py-1 text-[#e62e04]">
+      <button type="button" onclick="setView('store')" id="nav-store" class="flex flex-col items-center py-1 text-[#e62e04]">
         <span class="text-base">🏠</span>
         <span>Home</span>
       </button>
-      <button onclick="setView('categories')" id="nav-categories" class="flex flex-col items-center py-1 text-gray-500">
+      <button type="button" onclick="setView('categories')" id="nav-categories" class="flex flex-col items-center py-1 text-gray-500">
         <span class="text-base">🗂️</span>
         <span>Categories</span>
       </button>
-      <button onclick="setView('orders')" id="nav-orders" class="flex flex-col items-center py-1 text-gray-500">
+      <button type="button" onclick="setView('orders')" id="nav-orders" class="flex flex-col items-center py-1 text-gray-500">
         <span class="text-base">👤</span>
         <span>You</span>
       </button>
-      <button onclick="openCart()" id="nav-cart" class="flex flex-col items-center py-1 text-gray-500">
+      <button type="button" onclick="openCart()" id="nav-cart" class="flex flex-col items-center py-1 text-gray-500">
         <span class="text-base">🛒 <span id="cartCountBottom">0</span></span>
         <span>Cart</span>
       </button>
@@ -370,5 +370,375 @@
     const SAMPLE_PRODUCTS = [
       { id: "RRM-101", sku: "RRM-101", category: "Groceries", mrp: 699, rating: "4.9", sold: "1.2k+", emoji: "🌾", imageUrl: "", nameEn: "Royal Aged Basmati Rice (5 kg)", nameHi: "रॉयल बासमती चावल (5 किलो)", descEn: "Long-grain aromatic rice for daily & festive meals.", descHi: "रोज़ाना और खास भोजन के लिए खुशबूदार लंबे दाने वाले चावल।", price: 540, unit: "5 kg Bag" },
       { id: "RRM-102", sku: "RRM-102", category: "Oils & Spices", mrp: 225, rating: "4.8", sold: "2.4k+", emoji: "🫙", imageUrl: "", nameEn: "Cold-Pressed Mustard Oil (1 L)", nameHi: "कच्ची घानी सरसों तेल (1 लीटर)", descEn: "Pure first-press mustard oil with rich aroma.", descHi: "शुद्ध कच्ची घानी सरसों का तेल तेज़ स्वाद के साथ।", price: 175, unit: "1 L Bottle" },
-      { id: "RRM-103", sku: "RRM-103", category: "Groceries", mrp: 210, rating: "4.7", sold: "890+", emoji: "🫘", imageUrl: "", nameEn: "Premium Toor Dal / Arhar (1 kg)", nameHi: "प्रीमियम अरहर दाल (1 किलो)", descEn: "Unpolished high-protein lentils for everyday dal.", descHi: "रोज़ की दाल के लिए उच्च प्रोटीन वाली अरहर दाल।", price: 165, unit: "1 kg Pack" },
-      { id: "RRM-104", sku: "RRM-104", category: "Oils & Spices", mrp: 199, rating: "4.9", sold: "1.6k+", emoji: "🌶️", imageUrl: "", nameEn: "Royal Turmeric & Chili Combo", nameHi: "हल्दी और लाल मिर्च पाउडर कॉम्बो"
+      { id: "RRM-103", sku: "RRM-103", category: "Groceries", mrp: 210, rating: "4.7", sold: "890+", emoji: "🫘", imageUrl: "", nameEn: "Premium Toor Dal / Arhar (1 kg)", nameHi: "प्रीमियम अरहर दाल (1 किलो)", descEn: "Unpolished high-protein lentils for everyday dal.", descHi: "रोज़ की दाल के लिए उच्च प्रोटीन वाली अरहर दाल।", price: 165, unit: "1 kg Pack},
+      { id: "RRM-104", sku: "RRM-104", category: "Oils & Spices", mrp: 199, rating: "4.9", sold: "1.6k+", emoji: "🌶️", imageUrl: "", nameEn: "Royal Turmeric & Chili Combo", nameHi: "हल्दी और लाल मिर्च पाउडर कॉम्बो", descEn: "Vibrant ground spices for rich color and flavor.", descHi: "बेहतरीन रंग और स्वाद के लिए शुद्ध मसाला कॉम्बो।", price: 149, unit: "2 x 200 g" },
+      { id: "RRM-105", sku: "RRM-105", category: "Combos", mrp: 999, rating: "4.9", sold: "640+", emoji: "🧺", imageUrl: "", nameEn: "Family Kitchen Essentials Kit", nameHi: "फैमिली किचन एसेंशियल किट", descEn: "Rice, oil, dal & spices bundled for maximum savings.", descHi: "चावल, तेल, दाल और मसालों का बचत कॉम्बो।", price: 799, unit: "Combo Pack" }
+    ];
+
+    let lang = "en";
+    let activeCategory = "All";
+    let cart = JSON.parse(localStorage.getItem("rrm_cart") || "[]");
+    let localOrders = JSON.parse(localStorage.getItem("rrm_orders") || "[]");
+    let liveOrders = [];
+    let ownerUnlocked = false;
+    let secretTaps = 0;
+    let gpsCoords = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function setNavActive(viewName) {
+      const map = { store: "nav-store", categories: "nav-categories", orders: "nav-orders" };
+      ["nav-store", "nav-categories", "nav-orders", "nav-cart"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.toggle("text-[#e62e04]", id === map[viewName]);
+        btn.classList.toggle("text-gray-500", id !== map[viewName]);
+      });
+    }
+
+    window.setView = function(view) {
+      if (view === "owner" && !ownerUnlocked) {
+        document.getElementById("ownerPinModal").classList.remove("hidden");
+        return;
+      }
+      ["store", "orders", "categories", "owner"].forEach(v => {
+        const sec = document.getElementById("view-" + v);
+        if (sec) sec.classList.toggle("hidden", v !== view);
+      });
+      setNavActive(view);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "categories") renderCategoriesGrid();
+      if (view === "orders") renderOrders();
+      if (view === "owner") renderOwnerOrders();
+    };
+
+    window.toggleLang = function() {
+      lang = lang === "en" ? "hi" : "en";
+      document.getElementById("langBtn").textContent = lang === "en" ? "हिंदी" : "EN";
+      document.getElementById("heroTitle").textContent = lang === "en"
+        ? "Fresh Daily Essentials at Royal Prices"
+        : "रॉयल कीमतों पर रोज़ाना की ताज़ा ज़रूरतें";
+      document.getElementById("heroSubtitle").textContent = lang === "en"
+        ? "Groceries, cold-pressed oils, spices & combos in English or Hindi."
+        : "किराना, कच्ची घानी तेल, मसाले और कॉम्बो हिंदी या अंग्रेज़ी में।";
+      renderCategoryBar();
+      renderCatalog();
+    };
+
+    function getCategories() {
+      return ["All", ...new Set(SAMPLE_PRODUCTS.map(p => p.category))];
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = getCategories().map(cat => {
+        const active = activeCategory === cat;
+        return `<button type="button" onclick="selectCategory('${cat}')"
+          class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border ${
+            active ? "bg-[#e62e04] text-white border-[#e62e04]" : "bg-white text-gray-700 border-gray-200"
+          }">${cat}</button>`;
+      }).join("");
+    }
+
+    window.selectCategory = function(cat) {
+      activeCategory = cat;
+      renderCategoryBar();
+      setView("store");
+      renderCatalog();
+    };
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById("categoryCardsGrid");
+      const cats = getCategories().filter(c => c !== "All");
+      grid.innerHTML = cats.map(cat => {
+        const item = SAMPLE_PRODUCTS.find(p => p.category === cat);
+        return `<button type="button" onclick="selectCategory('${cat}')"
+          class="p-4 rounded-2xl border border-gray-200 bg-orange-50/40 hover:border-[#e62e04] text-left">
+          <div class="text-2xl mb-1">${item ? item.emoji : "🛍️"}</div>
+          <div class="font-extrabold text-sm text-[#111827]">${cat}</div>
+        </button>`;
+      }).join("");
+    }
+
+    window.renderCatalog = function() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = SAMPLE_PRODUCTS.filter(p => {
+        const catOk = activeCategory === "All" || p.category === activeCategory;
+        const name = (lang === "en" ? p.nameEn : p.nameHi).toLowerCase();
+        const qOk = !q || name.includes(q) || p.category.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById("productGrid").innerHTML = filtered.map(p => {
+        const title = lang === "en" ? p.nameEn : p.nameHi;
+        const desc = lang === "en" ? p.descEn : p.descHi;
+        const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        return `<div class="bg-white rounded-2xl border border-gray-200 p-3 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="h-24 rounded-xl bg-orange-50 flex items-center justify-center text-4xl mb-2">${p.emoji}</div>
+            <div class="flex items-center justify-between text-[10px] font-bold text-gray-500 mb-1">
+              <span>${p.category}</span>
+              <span class="text-green-700">${disc}% OFF</span>
+            </div>
+            <div class="font-extrabold text-xs sm:text-sm text-[#111827] line-clamp-2">${title}</div>
+            <div class="text-[11px] text-gray-500 mt-1 line-clamp-2">${desc}</div>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-baseline gap-1.5 mb-2">
+              <span class="font-black text-sm text-[#e62e04]">₹${p.price}</span>
+              <span class="text-[11px] text-gray-400 line-through">₹${p.mrp}</span>
+              <span class="text-[10px] text-gray-500 ml-auto">${p.unit}</span>
+            </div>
+            <button type="button" onclick="addToCart('${p.id}')"
+              class="w-full py-2 rounded-xl bg-[#111827] hover:bg-[#e62e04] text-white text-xs font-extrabold transition">
+              + Add to Cart
+            </button>
+          </div>
+        </div>`;
+      }).join("");
+    };
+
+    function saveCart() {
+      localStorage.setItem("rrm_cart", JSON.stringify(cart));
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCountHeader").textContent = totalQty;
+      document.getElementById("cartCountBottom").textContent = totalQty;
+    }
+
+    window.addToCart = function(productId) {
+      const prod = SAMPLE_PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === prod.id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.nameEn, price: prod.price, emoji: prod.emoji, qty: 1 });
+      saveCart();
+      showToast("Added to cart");
+    };
+
+    window.addQuickSampleAndOpenCart = function() {
+      addToCart("RRM-102");
+      openCart();
+    };
+
+    window.openCart = function() {
+      renderCart();
+      document.getElementById("cartModal").classList.remove("hidden");
+      document.getElementById("nav-cart").classList.add("text-[#e62e04]");
+    };
+
+    window.closeCart = function() {
+      document.getElementById("cartModal").classList.add("hidden");
+      document.getElementById("nav-cart").classList.remove("text-[#e62e04]");
+    };
+
+    window.changeQty = function(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    };
+
+    function renderCart() {
+      const box = document.getElementById("cartItemsContainer");
+      const form = document.getElementById("checkoutFormBlock");
+      if (!cart.length) {
+        box.innerHTML = `<div class="text-center py-8 text-sm text-gray-500">Your cart is empty.</div>`;
+        form.classList.add("hidden");
+        return;
+      }
+      form.classList.remove("hidden");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartTotalText").textContent = "₹" + total;
+      box.innerHTML = cart.map(i => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-gray-200">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xl">${i.emoji}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold truncate">${i.name}</div>
+              <div class="text-[11px] text-gray-500">₹${i.price} each</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeQty('${i.id}', -1)" class="w-7 h-7 rounded-lg bg-gray-100 font-bold">-</button>
+            <span class="text-xs font-extrabold w-5 text-center">${i.qty}</span>
+            <button type="button" onclick="changeQty('${i.id}', 1)" class="w-7 h-7 rounded-lg bg-gray-100 font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.toggleUpiBox = function() {
+      const method = document.querySelector('input[name="payMethod"]:checked')?.value;
+      document.getElementById("upiBox").classList.toggle("hidden", method !== "UPI");
+    };
+
+    window.captureCustomerLocation = function() {
+      if (!navigator.geolocation) {
+        document.getElementById("gpsStatusText").textContent = "GPS not supported on this device.";
+        return;
+      }
+      document.getElementById("gpsStatusText").textContent = "Fetching GPS...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          gpsCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          document.getElementById("gpsStatusText").textContent =
+            `GPS attached: ${gpsCoords.lat.toFixed(5)}, ${gpsCoords.lng.toFixed(5)}`;
+        },
+        () => {
+          document.getElementById("gpsStatusText").textContent = "GPS permission denied (address still works).";
+        }
+      );
+    };
+
+    window.placeOrder = async function() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "COD";
+      const upiRef = document.getElementById("upiRef").value.trim();
+
+      if (!name || !phone || !address) {
+        showToast("Please fill name, phone & address");
+        return;
+      }
+
+      const orderId = "RRM-" + Date.now().toString().slice(-6);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const payload = {
+        orderId,
+        shopId: SHOP_ID,
+        customerName: name,
+        phone,
+        address,
+        gps: gpsCoords,
+        payMethod,
+        upiRef,
+        items: cart,
+        total,
+        status: "Placed",
+        createdAtLocal: new Date().toISOString()
+      };
+
+      try {
+        await addDoc(collection(db, "orders"), { ...payload, createdAt: serverTimestamp() });
+      } catch (_) {}
+
+      localOrders.unshift(payload);
+      localStorage.setItem("rrm_orders", JSON.stringify(localOrders));
+      cart = [];
+      saveCart();
+      closeCart();
+      showToast("Order placed: " + orderId);
+      setView("orders");
+    };
+
+    window.handleSecretOwnerTap = function() {
+      secretTaps += 1;
+      if (secretTaps >= 5) {
+        secretTaps = 0;
+        document.getElementById("ownerPinInput").value = "";
+        document.getElementById("ownerPinModal").classList.remove("hidden");
+      }
+    };
+
+    window.closePinModal = function() {
+      document.getElementById("ownerPinModal").classList.add("hidden");
+    };
+
+    window.verifyOwnerPin = function() {
+      const pin = document.getElementById("ownerPinInput").value.trim();
+      if (pin !== OWNER_PIN) {
+        showToast("Wrong PIN");
+        return;
+      }
+      ownerUnlocked = true;
+      closePinModal();
+      startOwnerListener();
+      setView("owner");
+    };
+
+    window.lockOwnerConsole = function() {
+      ownerUnlocked = false;
+      setView("orders");
+    };
+
+    function startOwnerListener() {
+      try {
+        const qOrders = query(collection(db, "orders"), where("shopId", "==", SHOP_ID));
+        onSnapshot(qOrders, snap => {
+          liveOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          renderOwnerOrders();
+        }, () => renderOwnerOrders());
+      } catch (_) {
+        renderOwnerOrders();
+      }
+    }
+
+    window.renderOrders = function() {
+      const filterPhone = (document.getElementById("lookupPhoneInput").value || "").trim();
+      const source = liveOrders.length ? liveOrders : localOrders;
+      const list = source.filter(o => !filterPhone || (o.phone || "").includes(filterPhone));
+      document.getElementById("ordersList").innerHTML = list.length ? list.map(o => `
+        <div class="p-3 rounded-xl border border-gray-200 text-xs space-y-1">
+          <div class="flex justify-between font-extrabold">
+            <span>${o.orderId || o.docId}</span>
+            <span class="text-[#e62e04]">${o.status || "Placed"}</span>
+          </div>
+          <div class="text-gray-600">${o.customerName || ""} • ${o.phone || ""}</div>
+          <div class="font-bold">Total: ₹${o.total || 0} (${o.payMethod || "COD"})</div>
+        </div>
+      `).join("") : `<div class="text-xs text-gray-500 py-4 text-center">No orders found yet.</div>`;
+    };
+
+    window.renderOwnerOrders = function() {
+      const statusFilter = document.getElementById("ownerStatusFilter").value;
+      const source = liveOrders.length ? liveOrders : localOrders;
+      const list = source.filter(o => statusFilter === "All" || o.status === statusFilter);
+      document.getElementById("ownerOrdersList").innerHTML = list.length ? list.map(o => `
+        <div class="p-3 rounded-xl border border-gray-200 text-xs space-y-1.5">
+          <div class="flex justify-between font-extrabold">
+            <span>${o.orderId || o.docId}</span>
+            <span>${o.status || "Placed"}</span>
+          </div>
+          <div>${o.customerName || ""} • ${o.phone || ""} • ₹${o.total || 0}</div>
+          <div class="text-gray-500">${o.address || ""}</div>
+          ${o.docId ? `<button type="button" onclick="setOrderStatus('${o.docId}', 'Packed')"
+            class="px-2.5 py-1 rounded-lg bg-[#e62e04] text-white font-bold">Mark Packed</button>` : ""}
+        </div>
+      `).join("") : `<div class="text-xs text-gray-500 py-4 text-center">No orders in this status (check Firestore rules if live orders are blocked).</div>`;
+    };
+
+    window.setOrderStatus = async function(docId, status) {
+      try {
+        await updateDoc(doc(db, "orders", docId), { status });
+        showToast("Updated to " + status);
+      } catch (_) {
+        showToast("Blocked by Firestore rules");
+      }
+    };
+
+    window.markScannedOrderPacked = async function() {
+      const code = (document.getElementById("ownerScanInput").value || "").trim();
+      if (!code) return;
+      const match = liveOrders.find(o => o.orderId === code || o.docId === code);
+      if (!match || !match.docId) {
+        showToast("Order not found in live list");
+        return;
+      }
+      await setOrderStatus(match.docId, "Packed");
+    };
+
+    saveCart();
+    renderCategoryBar();
+    renderCatalog();
+  </script>
+</body>
+</html>
