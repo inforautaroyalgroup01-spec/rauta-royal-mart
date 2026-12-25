@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#131921" />
-  <title>Rauta Royal Mart — Bilingual Storefront & Fulfillment</title>
+  <meta name="theme-color" content="#e62e04" />
+  <title>Rauta Royal Mart — Bilingual Storefront</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: #eaeded;
-      color: #0f1111;
-      padding-bottom: 84px;
+      background: #f5f5f7;
+      color: #111827;
+      padding-bottom: 88px;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -26,103 +26,112 @@
   </style>
 </head>
 <body>
-  <!-- Top Brand & Language Bar -->
-  <header class="sticky top-0 z-30 bg-[#131921] text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-      <button onclick="setView('store')" class="flex items-center gap-2 min-w-0 text-left">
-        <div class="w-9 h-9 rounded-lg bg-[#ff9900] text-[#131921] font-extrabold flex items-center justify-center shrink-0 text-base">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2">
+      <button onclick="setView('store')" class="flex items-center gap-2 shrink-0 text-left">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff3b00] to-[#ff8a00] text-white font-black flex items-center justify-center text-base shadow-sm">
           R
         </div>
-        <div class="min-w-0">
-          <div class="font-bold text-sm sm:text-base leading-tight truncate">Rauta Royal Mart</div>
-          <div class="text-[11px] text-[#febd69] truncate">
-            <span id="modeBadge">Live / Sample Ready</span> • Shop: Fvlqz8OxrrWMptH7rtQM
-          </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-black text-sm text-[#111827]">Rauta Royal Mart</div>
+          <div class="text-[10px] text-[#e62e04] font-bold">Fast Daily Deals</div>
         </div>
       </button>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="toggleLang()" id="langBtn"
-          class="px-2.5 py-1.5 rounded-md bg-[#232f3e] hover:bg-[#37475a] border border-white/15 text-xs font-semibold">
-          हिंदी
-        </button>
-        <button onclick="openCart()"
-          class="relative px-3 py-1.5 rounded-md bg-[#ff9900] hover:bg-[#f08804] text-[#131921] text-xs font-bold flex items-center gap-1">
-          <span>🛒</span>
-          <span id="cartCountHeader" class="bg-[#131921] text-white rounded-full px-1.5 py-0.5 text-[11px]">0</span>
-        </button>
+      <div class="relative flex-1">
+        <input id="searchInput" type="text" oninput="renderCatalog()"
+          placeholder="Search groceries, oils, combos..."
+          class="w-full rounded-full bg-[#f3f4f6] border border-gray-200 text-[#111827] placeholder:text-gray-500 pl-3.5 pr-9 py-2 text-sm outline-none focus:bg-white focus:border-[#e62e04]" />
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">🔍</span>
+      </div>
+
+      <button onclick="toggleLang()" id="langBtn"
+        class="px-2.5 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-extrabold text-[#111827] shrink-0">
+        हिंदी
+      </button>
+
+      <button onclick="openCart()"
+        class="relative px-3 py-1.5 rounded-full bg-[#e62e04] hover:bg-[#cc2900] text-white text-xs font-black flex items-center gap-1 shrink-0 shadow-sm">
+        <span>🛒</span>
+        <span id="cartCountHeader" class="bg-white text-[#e62e04] rounded-full px-1.5 py-0.5 text-[10px] font-black">0</span>
+      </button>
+    </div>
+
+    <!-- Trust / Delivery Strip -->
+    <div class="bg-[#fff7f5] border-t border-orange-100 px-3 py-1.5 text-[11px]">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <span class="font-bold text-[#e62e04]">✓ Free Delivery on ₹499+</span>
+        <span class="text-gray-700 font-semibold">• UPI &amp; Cash on Delivery</span>
+        <a href="tel:+917366856407" class="text-[#111827] font-bold hover:text-[#e62e04]">📞 +917366856407</a>
       </div>
     </div>
 
-    <!-- Search & Support Strip -->
-    <div class="bg-[#232f3e] px-3 py-2 border-t border-white/10">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
-        <div class="relative flex-1">
-          <input id="searchInput" type="text" oninput="renderCatalog()"
-            placeholder="Search products in English or हिंदी..."
-            class="w-full rounded-md bg-white text-[#0f1111] placeholder:text-gray-500 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#ff9900]" />
-        </div>
-        <div class="flex items-center gap-3 text-xs text-gray-200 shrink-0">
-          <a href="tel:+917366856407" class="hover:text-[#febd69] whitespace-nowrap">📞 +917366856407</a>
-          <a id="waTopLink" href="https://wa.me/917366856407" target="_blank" rel="noopener"
-            class="hover:text-[#febd69] whitespace-nowrap">💬 WhatsApp</a>
-        </div>
-      </div>
-    </div>
+    <!-- Horizontal Category Tabs -->
+    <div id="categoryBar" class="max-w-6xl mx-auto flex gap-2 overflow-x-auto no-scrollbar px-3 py-2"></div>
   </header>
 
-  <!-- Main Content Area -->
   <main class="max-w-6xl mx-auto px-3 pt-3">
     <!-- STOREFRONT VIEW -->
     <section id="view-store">
-      <!-- Hero Banner -->
-      <div class="rounded-xl bg-gradient-to-r from-[#131921] via-[#232f3e] to-[#37475a] text-white p-4 sm:p-6 mb-3 shadow">
-        <div class="inline-block text-[11px] font-semibold uppercase tracking-wide bg-[#ff9900]/20 text-[#febd69] px-2.5 py-1 rounded-full mb-2">
-          Rauta Royal Mart • UPI &amp; Cash on Delivery
+      <div class="rounded-2xl bg-gradient-to-r from-[#b91c1c] via-[#e62e04] to-[#ff7b00] text-white p-4 sm:p-6 mb-3 shadow-sm relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider bg-black/25 px-2.5 py-1 rounded-full">
+            Rauta Royal Mart • Daily Super Sale
+          </span>
+          <span class="text-[11px] font-black bg-yellow-300 text-[#111827] px-2.5 py-0.5 rounded-full">
+            UP TO 35% OFF
+          </span>
         </div>
-        <h1 id="heroTitle" class="text-xl sm:text-3xl font-extrabold leading-snug">
-          Fresh Daily Essentials Delivered Fast
+        <h1 id="heroTitle" class="text-xl sm:text-3xl font-black leading-snug mt-1">
+          Fresh Daily Essentials at Royal Prices
         </h1>
-        <p id="heroSubtitle" class="text-xs sm:text-sm text-gray-200 mt-1 max-w-2xl">
-          Shop groceries, spices, cold-pressed oils, and household care in English or Hindi.
+        <p id="heroSubtitle" class="text-xs sm:text-sm text-white/95 mt-1 max-w-2xl">
+          Groceries, cold-pressed oils, spices &amp; combos in English or Hindi.
         </p>
-        <div class="mt-3 flex flex-wrap gap-2">
+        <div class="mt-3 flex flex-wrap items-center gap-2">
           <button onclick="addQuickSampleAndOpenCart()"
-            class="px-3.5 py-2 rounded-lg bg-[#ff9900] hover:bg-[#f08804] text-[#131921] font-bold text-xs sm:text-sm">
+            class="px-4 py-2 rounded-full bg-white text-[#e62e04] hover:bg-orange-50 font-black text-xs sm:text-sm shadow-sm">
             ⚡ Quick Test Order
           </button>
-          <button onclick="setView('owner')"
-            class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/15">
-            📦 Owner Console
-          </button>
+          <a id="waTopLink" href="https://wa.me/917366856407" target="_blank" rel="noopener"
+            class="px-3.5 py-2 rounded-full bg-black/25 hover:bg-black/35 text-white font-bold text-xs sm:text-sm border border-white/25">
+            💬 WhatsApp Support
+          </a>
         </div>
       </div>
 
-      <!-- Category Pills -->
-      <div id="categoryBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
-
-      <!-- Status Banner -->
-      <div id="dbStatusBanner" class="mb-3 px-3 py-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-700 flex items-center justify-between gap-2">
-        <span id="dbStatusText">Connecting to Firestore (rauta-royal-mart / asia-south1)...</span>
-        <span class="font-semibold text-[#007185] shrink-0">Shop ID: Fvlqz8OxrrWMptH7rtQM</span>
+      <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+        <div class="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2 shadow-sm">
+          <span class="text-base">🛡️</span>
+          <div class="leading-tight">
+            <div class="font-extrabold text-[#111827]">Safe Payments</div>
+            <div class="text-[10px] text-gray-500">UPI • COD Available</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2 shadow-sm">
+          <span class="text-base">⚡</span>
+          <div class="leading-tight">
+            <div class="font-extrabold text-[#111827]">Lightning Combos</div>
+            <div class="text-[10px] text-gray-500">Kitchen &amp; Bath Kits</div>
+          </div>
+        </div>
       </div>
 
-      <!-- 2-Column Mobile / Multi-Column Desktop Product Grid -->
-      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
 
-      <!-- Support Card -->
-      <div class="mt-5 rounded-xl bg-white border border-gray-200 p-4 shadow-sm">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Customer Support • ग्राहक सहायता</div>
+      <div class="mt-5 rounded-2xl bg-white border border-gray-200 p-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">Customer Support • ग्राहक सहायता</div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
-          <a href="tel:+917366856407" class="flex items-center justify-between p-3 rounded-lg bg-[#f7fafa] border border-gray-200 hover:border-[#ff9900]">
+          <a href="tel:+917366856407" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200 hover:border-[#e62e04]">
             <div>
               <div class="text-xs text-gray-500">Call Support</div>
-              <div class="font-bold text-[#0f1111]">+917366856407</div>
+              <div class="font-bold text-[#111827]">+917366856407</div>
             </div>
             <span>📞</span>
           </a>
           <a id="waCardLink" href="https://wa.me/917366856407" target="_blank" rel="noopener"
-            class="flex items-center justify-between p-3 rounded-lg bg-[#eefaf2] border border-green-200 hover:border-green-400">
+            class="flex items-center justify-between p-3 rounded-xl bg-green-50 border border-green-200 hover:border-green-400">
             <div>
               <div class="text-xs text-green-700">WhatsApp Chat</div>
               <div class="font-bold text-green-900">+917366856407</div>
@@ -130,10 +139,10 @@
             <span>💬</span>
           </a>
           <a href="mailto:info.rautaroyalgroup01@gmail.com"
-            class="flex items-center justify-between p-3 rounded-lg bg-[#f7fafa] border border-gray-200 hover:border-[#ff9900] min-w-0">
+            class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200 hover:border-[#e62e04] min-w-0">
             <div class="min-w-0">
               <div class="text-xs text-gray-500">Email Support</div>
-              <div class="font-semibold text-[#0f1111] text-xs sm:text-sm break-all">info.rautaroyalgroup01@gmail.com</div>
+              <div class="font-semibold text-[#111827] text-xs sm:text-sm break-all">info.rautaroyalgroup01@gmail.com</div>
             </div>
             <span class="ml-2 shrink-0">✉️</span>
           </a>
@@ -141,23 +150,23 @@
       </div>
     </section>
 
-    <!-- MY ORDERS VIEW -->
+    <!-- MY ORDERS / YOU VIEW -->
     <section id="view-orders" class="hidden">
-      <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm mb-3">
+      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm mb-3">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
+          <div onclick="handleSecretOwnerTap()" class="cursor-pointer select-none">
             <h2 class="text-lg font-extrabold">My Orders / मेरे ऑर्डर</h2>
             <p class="text-xs text-gray-500">Track order status or cancel before packing starts.</p>
           </div>
-          <button onclick="setView('store')" class="px-3 py-1.5 rounded-lg bg-[#ffd814] text-xs font-bold">
+          <button onclick="setView('store')" class="px-3 py-1.5 rounded-full bg-[#e62e04] text-white text-xs font-bold">
             + Shop More
           </button>
         </div>
 
         <div class="flex gap-2 mb-3">
           <input id="lookupPhoneInput" type="tel" placeholder="Filter by phone (e.g. +917366856407)"
-            class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#ff9900]" />
-          <button onclick="renderOrders()" class="px-3.5 py-2 rounded-lg bg-[#232f3e] text-white text-xs font-bold">
+            class="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#e62e04]" />
+          <button onclick="renderOrders()" class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold">
             Filter
           </button>
         </div>
@@ -166,20 +175,41 @@
       </div>
     </section>
 
-    <!-- OWNER FULFILLMENT CONSOLE VIEW -->
+    <!-- CATEGORIES VIEW -->
+    <section id="view-categories" class="hidden">
+      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+        <h2 class="text-lg font-extrabold mb-3">Categories / श्रेणियाँ</h2>
+        <div id="categoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- PROTECTED OWNER FULFILLMENT CONSOLE VIEW -->
     <section id="view-owner" class="hidden">
-      <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm mb-3">
+      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm mb-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
           <div>
             <h2 class="text-lg font-extrabold">Owner Fulfillment Console</h2>
-            <p class="text-xs text-gray-500">Pack orders, verify scan/barcode ID, and update dispatch status.</p>
+            <p class="text-xs text-gray-500">Live Firestore orders • Shop: Fvlqz8OxrrWMptH7rtQM</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ownerStatusFilter" onchange="renderOwnerOrders()"
+              class="rounded-xl border border-gray-300 px-2.5 py-1.5 text-xs font-bold bg-white outline-none focus:border-[#e62e04]">
+              <option value="All">All Status</option>
+              <option value="Placed">Placed</option>
+              <option value="Packed">Packed</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
             <input id="ownerScanInput" type="text" placeholder="Scan / enter Order ID (e.g. RRM-...)"
-              class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-[#ff9900]" />
+              class="rounded-xl border border-gray-300 px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-[#e62e04]" />
             <button onclick="markScannedOrderPacked()"
-              class="px-3 py-1.5 rounded-lg bg-[#ff9900] text-[#131921] text-xs font-bold whitespace-nowrap">
+              class="px-3 py-1.5 rounded-xl bg-[#e62e04] text-white text-xs font-bold whitespace-nowrap">
               ✓ Mark Packed
+            </button>
+            <button onclick="lockOwnerConsole()"
+              class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-700 text-xs font-bold">
+              Lock
             </button>
           </div>
         </div>
@@ -189,70 +219,89 @@
     </section>
   </main>
 
-  <!-- Scrollable Cart & Checkout Modal -->
+  <!-- Owner PIN Modal -->
+  <div id="ownerPinModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-3">
+      <div class="font-black text-base text-[#111827]">Owner Access PIN</div>
+      <p class="text-xs text-gray-500">Enter owner PIN to open live fulfillment &amp; packing lists.</p>
+      <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Enter PIN"
+        class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#e62e04]" />
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-xs font-bold">Cancel</button>
+        <button onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-[#e62e04] text-white text-xs font-extrabold">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
   <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-4 py-3 bg-[#131921] text-white flex items-center justify-between shrink-0">
+    <div class="bg-white w-full sm:max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-[#111827] text-white flex items-center justify-between shrink-0">
         <div class="font-bold text-base">🛒 Shopping Cart &amp; Checkout</div>
         <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">
           ✕
         </button>
       </div>
 
-      <!-- Scrollable Body -->
       <div class="p-4 overflow-y-auto flex-1 space-y-4">
         <div id="cartItemsContainer" class="space-y-2.5"></div>
 
         <div id="checkoutFormBlock" class="hidden space-y-3 pt-2 border-t border-gray-200">
           <div class="flex items-center justify-between text-base font-extrabold">
             <span>Total Payable</span>
-            <span id="cartTotalText" class="text-[#b12704]">₹0</span>
+            <span id="cartTotalText" class="text-[#e62e04]">₹0</span>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Customer Name / ग्राहक का नाम *</label>
-            <input id="custName" type="text" placeholder="Enter full name"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#ff9900]" />
+            <input id="custName" type="text" maxlength="80" placeholder="Enter full name"
+              class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#e62e04]" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Mobile / WhatsApp Number *</label>
-            <input id="custPhone" type="tel" placeholder="+91..."
-              class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#ff9900]" />
+            <input id="custPhone" type="tel" maxlength="20" placeholder="+91..."
+              class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#e62e04]" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Full Delivery Address / पूरा पता *</label>
-            <textarea id="custAddress" rows="2" placeholder="House no, street, village/city, landmark, PIN"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#ff9900]"></textarea>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="block text-xs font-bold text-gray-700">Full Delivery Address / पूरा पता *</label>
+              <button type="button" onclick="captureCustomerLocation()"
+                class="text-[11px] font-extrabold text-[#e62e04] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full">
+                📍 Share GPS
+              </button>
+            </div>
+            <textarea id="custAddress" rows="2" maxlength="240" placeholder="House no, street, village/city, landmark, PIN"
+              class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#e62e04]"></textarea>
+            <div id="gpsStatusText" class="text-[11px] text-gray-500 mt-1">GPS not attached yet (address still works).</div>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Payment Method</label>
             <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center gap-2 p-2.5 rounded-lg border border-gray-300 cursor-pointer text-xs font-bold">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-gray-300 cursor-pointer text-xs font-bold">
                 <input type="radio" name="payMethod" value="UPI" checked onchange="toggleUpiBox()" />
                 <span>📲 Instant UPI</span>
               </label>
-              <label class="flex items-center gap-2 p-2.5 rounded-lg border border-gray-300 cursor-pointer text-xs font-bold">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-gray-300 cursor-pointer text-xs font-bold">
                 <input type="radio" name="payMethod" value="COD" onchange="toggleUpiBox()" />
                 <span>💵 Cash on Delivery</span>
               </label>
             </div>
           </div>
 
-          <div id="upiBox" class="p-3 rounded-lg bg-[#fef8e7] border border-[#f5c242] text-xs space-y-2">
-            <div class="font-bold text-[#0f1111]">UPI Payment Instructions</div>
+          <div id="upiBox" class="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs space-y-2">
+            <div class="font-bold text-[#111827]">UPI Payment Instructions</div>
             <div class="text-gray-700">
-              Pay via UPI or confirm payment with support on <strong>+917366856407</strong> / <strong>info.rautaroyalgroup01@gmail.com</strong>.
+              Confirm payment with support on <strong>+917366856407</strong> / <strong>info.rautaroyalgroup01@gmail.com</strong>.
             </div>
-            <input id="upiRef" type="text" placeholder="UPI UTR / Transaction ID (Optional)"
-              class="w-full rounded-md border border-amber-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
+            <input id="upiRef" type="text" maxlength="60" placeholder="UPI UTR / Transaction ID (Optional)"
+              class="w-full rounded-lg border border-orange-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
           </div>
 
           <button onclick="placeOrder()" id="placeOrderBtn"
-            class="w-full py-3 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-[#0f1111] font-extrabold text-sm shadow">
+            class="w-full py-3 rounded-full bg-[#e62e04] hover:bg-[#cc2900] text-white font-extrabold text-sm shadow">
             Place Order Now
           </button>
         </div>
@@ -260,20 +309,20 @@
     </div>
   </div>
 
-  <!-- Sticky Mobile / Bottom Navigation Bar -->
+  <!-- Customer-Friendly 4-Tab Bottom Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
     <div class="max-w-6xl mx-auto grid grid-cols-4 text-center py-1.5 text-[11px] font-bold">
-      <button onclick="setView('store')" id="nav-store" class="flex flex-col items-center py-1 text-[#0f1111]">
+      <button onclick="setView('store')" id="nav-store" class="flex flex-col items-center py-1 text-[#e62e04]">
         <span class="text-base">🏠</span>
-        <span>Store</span>
+        <span>Home</span>
+      </button>
+      <button onclick="setView('categories')" id="nav-categories" class="flex flex-col items-center py-1 text-gray-500">
+        <span class="text-base">🗂️</span>
+        <span>Categories</span>
       </button>
       <button onclick="setView('orders')" id="nav-orders" class="flex flex-col items-center py-1 text-gray-500">
-        <span class="text-base">📋</span>
-        <span>My Orders</span>
-      </button>
-      <button onclick="setView('owner')" id="nav-owner" class="flex flex-col items-center py-1 text-gray-500">
-        <span class="text-base">📦</span>
-        <span>Owner</span>
+        <span class="text-base">👤</span>
+        <span>You</span>
       </button>
       <button onclick="openCart()" id="nav-cart" class="flex flex-col items-center py-1 text-gray-500">
         <span class="text-base">🛒 <span id="cartCountBottom">0</span></span>
@@ -282,8 +331,8 @@
     </div>
   </nav>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#131921] text-white text-xs font-bold shadow-lg"></div>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#111827] text-white text-xs font-bold shadow-lg"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -297,12 +346,12 @@
       doc,
       query,
       where,
+      onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const SHOP_ID = "Fvlqz8OxrrWMptH7rtQM";
-    const SUPPORT_PHONE = "+917366856407";
-    const SUPPORT_EMAIL = "info.rautaroyalgroup01@gmail.com";
+    const OWNER_PIN = "7366";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC-zaYQT9VdtI82Ntuh5_Jws21UW20lb_Q",
@@ -319,433 +368,7 @@
     const db = getFirestore(app);
 
     const SAMPLE_PRODUCTS = [
-      { id: "RRM-101", sku: "RRM-101", category: "Groceries", emoji: "🌾", nameEn: "Royal Aged Basmati Rice (5 kg)", nameHi: "रॉयल बासमती चावल (5 किलो)", descEn: "Long-grain aromatic rice for daily & festive meals.", descHi: "रोज़ाना और खास भोजन के लिए खुशबूदार लंबे दाने वाले चावल।", price: 540, unit: "5 kg Bag" },
-      { id: "RRM-102", sku: "RRM-102", category: "Oils & Spices", emoji: "🫙", nameEn: "Cold-Pressed Mustard Oil (1 L)", nameHi: "कच्ची घानी सरसों तेल (1 लीटर)", descEn: "Pure first-press mustard oil with rich aroma.", descHi: "शुद्ध कच्ची घानी सरसों का तेल तेज़ स्वाद के साथ।", price: 175, unit: "1 L Bottle" },
-      { id: "RRM-103", sku: "RRM-103", category: "Groceries", emoji: "🫘", nameEn: "Premium Toor Dal / Arhar (1 kg)", nameHi: "प्रीमियम अरहर दाल (1 किलो)", descEn: "Unpolished high-protein lentils for everyday dal.", descHi: "रोज़ की दाल के लिए उच्च प्रोटीन वाली अरहर दाल।", price: 165, unit: "1 kg Pack" },
-      { id: "RRM-104", sku: "RRM-104", category: "Oils & Spices", emoji: "🌶️", nameEn: "Royal Turmeric & Chili Combo", nameHi: "हल्दी और लाल मिर्च पाउडर कॉम्बो", descEn: "Finely ground spices sealed for fresh color.", descHi: "ताज़ा रंग और स्वाद के लिए पिसी हुई हल्दी व मिर्च।", price: 140, unit: "2 × 200g" },
-      { id: "RRM-105", sku: "RRM-105", category: "Personal Care", emoji: "🧼", nameEn: "Herbal Neem & Aloe Soap (4 Pack)", nameHi: "हर्बल नीम व एलोवेरा साबुन (4 पैक)", descEn: "Gentle cleansing bath bars with herbal extracts.", descHi: "हर्बल तत्वों के साथ त्वचा की सौम्य सफाई।", price: 160, unit: "4 × 100g" },
-      { id: "RRM-106", sku: "RRM-106", category: "Household", emoji: "🧴", nameEn: "Lemon Dishwash Gel (750 ml)", nameHi: "लेमन डिशवॉश जेल (750 मिली)", descEn: "Cuts grease effortlessly with fresh lemon scent.", descHi: "नींबू की ताज़गी के साथ बर्तनों की चिकनाई साफ़ करे।", price: 115, unit: "750 ml" },
-      { id: "RRM-107", sku: "RRM-107", category: "Groceries", emoji: "🍯", nameEn: "Pure Forest Honey (500 g)", nameHi: "शुद्ध जंगल शहद (500 ग्राम)", descEn: "Raw natural honey for tea, milk & wellness.", descHi: "चाय, दूध और सेहत के लिए शुद्ध प्राकृतिक शहद।", price: 230, unit: "500 g Jar" },
-      { id: "RRM-108", sku: "RRM-108", category: "Household", emoji: "🧻", nameEn: "Daily Kitchen & Bath Value Kit", nameHi: "डेली किचन और बाथ वैल्यू किट", descEn: "Bundle of daily home essentials at a royal price.", descHi: "घर की रोज़मर्रा ज़रूरतों का किफ़ायती कॉम्बो पैक।", price: 299, unit: "Combo Pack" }
-    ];
-
-    let state = {
-      lang: "en",
-      category: "All",
-      products: [...SAMPLE_PRODUCTS],
-      cart: JSON.parse(localStorage.getItem("rrm_cart") || "[]"),
-      orders: JSON.parse(localStorage.getItem("rrm_orders") || "[]"),
-      liveDb: false
-    };
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
-    }
-
-    function saveLocal() {
-      localStorage.setItem("rrm_cart", JSON.stringify(state.cart));
-      localStorage.setItem("rrm_orders", JSON.stringify(state.orders));
-      updateCartBadges();
-    }
-
-    function updateCartBadges() {
-      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCountHeader").textContent = totalQty;
-      document.getElementById("cartCountBottom").textContent = totalQty;
-    }
-
-    window.toggleLang = function () {
-      state.lang = state.lang === "en" ? "hi" : "en";
-      document.getElementById("langBtn").textContent = state.lang === "en" ? "हिंदी" : "English";
-      document.getElementById("heroTitle").textContent =
-        state.lang === "en" ? "Fresh Daily Essentials Delivered Fast" : "रोज़मर्रा की ताज़ा ज़रूरतें सीधे आपके घर";
-      document.getElementById("heroSubtitle").textContent =
-        state.lang === "en"
-          ? "Shop groceries, spices, cold-pressed oils, and household care in English or Hindi."
-          : "किराना, मसाले, कच्ची घानी तेल और घरेलू सामान अंग्रेज़ी या हिंदी में ऑर्डर करें।";
-      document.getElementById("searchInput").placeholder =
-        state.lang === "en" ? "Search products in English or हिंदी..." : "सामान खोजें (English या हिंदी में)...";
-      renderCategories();
-      renderCatalog();
-      renderOrders();
-      renderOwnerOrders();
-    };
-
-    window.setView = function (viewName) {
-      ["store", "orders", "owner"].forEach((v) => {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
-        const navBtn = document.getElementById("nav-" + v);
-        navBtn.classList.toggle("text-[#0f1111]", v === viewName);
-        navBtn.classList.toggle("text-gray-500", v !== viewName);
-      });
-      if (viewName === "orders") renderOrders();
-      if (viewName === "owner") renderOwnerOrders();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    function renderCategories() {
-      const categories = ["All", ...new Set(state.products.map((p) => p.category))];
-      const labels = {
-        All: state.lang === "en" ? "All Items" : "सभी सामान",
-        Groceries: state.lang === "en" ? "Groceries" : "किराना",
-        "Oils & Spices": state.lang === "en" ? "Oils & Spices" : "तेल व मसाले",
-        "Personal Care": state.lang === "en" ? "Personal Care" : "पर्सनल केयर",
-        Household: state.lang === "en" ? "Household" : "घरेलू सामान"
-      };
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = categories.map((cat) => {
-        const active = state.category === cat;
-        return `<button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${
-            active
-              ? "bg-[#131921] text-white border-[#131921]"
-              : "bg-white text-[#0f1111] border-gray-300 hover:border-[#ff9900]"
-          }">${labels[cat] || cat}</button>`;
-      }).join("");
-    }
-
-    window.selectCategory = function (cat) {
-      state.category = cat;
-      renderCategories();
-      renderCatalog();
-    };
-
-    window.renderCatalog = function () {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = state.products.filter((p) => {
-        const matchCat = state.category === "All" || p.category === state.category;
-        const text = `${p.nameEn} ${p.nameHi} ${p.descEn} ${p.descHi} ${p.sku}`.toLowerCase();
-        return matchCat && (!q || text.includes(q));
-      });
-
-      const grid = document.getElementById("productGrid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-xl p-6 text-center text-sm text-gray-500">No matching products found.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((p) => {
-        const title = state.lang === "en" ? p.nameEn : p.nameHi;
-        const desc = state.lang === "en" ? p.descEn : p.descHi;
-        return `
-          <article class="bg-white rounded-xl border border-gray-200 p-3 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center justify-between text-[10px] font-semibold text-gray-400 mb-1.5">
-                <span>${p.sku}</span>
-                <span>${p.unit}</span>
-              </div>
-              <div class="h-24 sm:h-28 rounded-lg bg-[#f7fafa] flex items-center justify-center text-4xl mb-2.5">
-                ${p.emoji || "🛍️"}
-              </div>
-              <h3 class="font-bold text-xs sm:text-sm text-[#0f1111] line-clamp-2 leading-snug">${title}</h3>
-              <p class="text-[11px] text-gray-500 line-clamp-2 mt-1">${desc}</p>
-            </div>
-
-            <div class="mt-3 pt-2 border-t border-gray-100">
-              <div class="text-base sm:text-lg font-extrabold text-[#0f1111] mb-2">₹${p.price}</div>
-              <button onclick="addToCart('${p.id}')"
-                class="w-full py-2 rounded-lg bg-[#ffd814] hover:bg-[#f7ca00] text-[#0f1111] font-bold text-xs">
-                + Add to Cart
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    };
-
-    window.addToCart = function (productId) {
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-      const existing = state.cart.find((i) => i.id === productId);
-      if (existing) existing.qty += 1;
-      else state.cart.push({ id: prod.id, sku: prod.sku, nameEn: prod.nameEn, nameHi: prod.nameHi, price: prod.price, qty: 1 });
-      saveLocal();
-      renderCartModal();
-      showToast(state.lang === "en" ? `Added: ${prod.nameEn}` : `कार्ट में जोड़ा गया: ${prod.nameHi}`);
-    };
-
-    window.addQuickSampleAndOpenCart = function () {
-      if (!state.cart.length) addToCart("RRM-101");
-      openCart();
-    };
-
-    window.updateQty = function (productId, delta) {
-      const idx = state.cart.findIndex((i) => i.id === productId);
-      if (idx === -1) return;
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveLocal();
-      renderCartModal();
-    };
-
-    window.openCart = function () {
-      renderCartModal();
-      document.getElementById("cartModal").classList.remove("hidden");
-    };
-
-    window.closeCart = function () {
-      document.getElementById("cartModal").classList.add("hidden");
-    };
-
-    window.toggleUpiBox = function () {
-      const method = document.querySelector('input[name="payMethod"]:checked')?.value;
-      document.getElementById("upiBox").classList.toggle("hidden", method !== "UPI");
-    };
-
-    function renderCartModal() {
-      const container = document.getElementById("cartItemsContainer");
-      const formBlock = document.getElementById("checkoutFormBlock");
-
-      if (!state.cart.length) {
-        container.innerHTML = `
-          <div class="text-center py-8 space-y-3">
-            <div class="text-4xl">🛒</div>
-            <div class="font-bold text-sm text-gray-700">Your shopping cart is currently empty.</div>
-            <button onclick="closeCart()" class="px-4 py-2 rounded-lg bg-[#ffd814] text-xs font-extrabold text-[#0f1111]">
-              Browse Products
-            </button>
-          </div>
-        `;
-        formBlock.classList.add("hidden");
-        return;
-      }
-
-      formBlock.classList.remove("hidden");
-      let total = 0;
-      container.innerHTML = state.cart.map((item) => {
-        const lineTotal = item.price * item.qty;
-        total += lineTotal;
-        const name = state.lang === "en" ? item.nameEn : item.nameHi;
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-gray-200 bg-[#f7fafa]">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-[#0f1111] truncate">${name}</div>
-              <div class="text-[11px] text-gray-500">₹${item.price} × ${item.qty} = <strong>₹${lineTotal}</strong></div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded bg-gray-200 font-bold text-sm">−</button>
-              <span class="text-xs font-extrabold px-1">${item.qty}</span>
-              <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded bg-[#ffd814] font-bold text-sm">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("cartTotalText").textContent = `₹${total}`;
-    }
-
-    window.placeOrder = async function () {
-      if (!state.cart.length) return;
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "UPI";
-      const upiRef = document.getElementById("upiRef").value.trim();
-
-      if (!name || !phone || !address) {
-        showToast("Please enter Name, Phone, and Delivery Address.");
-        return;
-      }
-
-      const btn = document.getElementById("placeOrderBtn");
-      btn.disabled = true;
-      btn.textContent = "Placing Order...";
-
-      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const orderId = "RRM-" + Date.now().toString().slice(-6);
-
-      const newOrder = {
-        orderId,
-        shopId: SHOP_ID,
-        customerName: name,
-        customerPhone: phone,
-        deliveryAddress: address,
-        paymentMethod: payMethod,
-        upiRef: payMethod === "UPI" ? upiRef : "",
-        items: [...state.cart],
-        totalAmount: total,
-        status: "Placed",
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        await addDoc(collection(db, "orders"), {
-          ...newOrder,
-          createdAtServer: serverTimestamp()
-        });
-      } catch (err) {
-        console.warn("Firestore write fallback to local:", err);
-      }
-
-      state.orders.unshift(newOrder);
-      state.cart = [];
-      saveLocal();
-      renderCartModal();
-      closeCart();
-      btn.disabled = false;
-      btn.textContent = "Place Order Now";
-
-      document.getElementById("custName").value = "";
-      document.getElementById("custAddress").value = "";
-      document.getElementById("upiRef").value = "";
-
-      showToast(`Order ${orderId} placed!`);
-      setView("orders");
-    };
-
-    window.cancelOrder = async function (orderId) {
-      const ord = state.orders.find((o) => o.orderId === orderId);
-      if (!ord || ord.status === "Packed" || ord.status === "Dispatched") {
-        showToast("Order cannot be cancelled after packing.");
-        return;
-      }
-      ord.status = "Cancelled";
-      saveLocal();
-      renderOrders();
-      renderOwnerOrders();
-      showToast(`Order ${orderId} cancelled.`);
-    };
-
-    window.updateOrderStatus = async function (orderId, nextStatus) {
-      const ord = state.orders.find((o) => o.orderId === orderId);
-      if (!ord) return;
-      ord.status = nextStatus;
-      saveLocal();
-      renderOrders();
-      renderOwnerOrders();
-      showToast(`${orderId} → ${nextStatus}`);
-    };
-
-    window.markScannedOrderPacked = function () {
-      const code = document.getElementById("ownerScanInput").value.trim();
-      if (!code) {
-        showToast("Enter or scan an Order ID first.");
-        return;
-      }
-      const match = state.orders.find((o) => o.orderId.toLowerCase() === code.toLowerCase());
-      if (!match) {
-        showToast("Order ID not found.");
-        return;
-      }
-      updateOrderStatus(match.orderId, "Packed");
-      document.getElementById("ownerScanInput").value = "";
-    };
-
-    window.renderOrders = function () {
-      const phoneFilter = (document.getElementById("lookupPhoneInput").value || "").trim();
-      const list = state.orders.filter((o) => !phoneFilter || (o.customerPhone || "").includes(phoneFilter));
-      const el = document.getElementById("ordersList");
-
-      if (!list.length) {
-        el.innerHTML = `<div class="text-center py-6 text-sm text-gray-500">No orders found yet. Place an order to see it here.</div>`;
-        return;
-      }
-
-      el.innerHTML = list.map((o) => `
-        <div class="rounded-xl border border-gray-200 p-3.5 bg-[#f7fafa] space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="font-extrabold text-sm text-[#0f1111]">${o.orderId}</span>
-              <span class="text-xs text-gray-500 ml-2">₹${o.totalAmount} • ${o.paymentMethod}</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#131921] text-[#febd69]">${o.status}</span>
-          </div>
-          <div class="text-xs text-gray-700">
-            <strong>${o.customerName}</strong> (${o.customerPhone}) — ${o.deliveryAddress}
-          </div>
-          <div class="text-xs text-gray-600">
-            Items: ${o.items.map((i) => `${i.nameEn} ×${i.qty}`).join(", ")}
-          </div>
-          ${o.status === "Placed" ? `
-            <button onclick="cancelOrder('${o.orderId}')" class="px-3 py-1 rounded-md bg-red-100 text-red-700 text-xs font-bold">
-              Cancel Order
-            </button>
-          ` : ""}
-        </div>
-      `).join("");
-    };
-
-    window.renderOwnerOrders = function () {
-      const el = document.getElementById("ownerOrdersList");
-      if (!state.orders.length) {
-        el.innerHTML = `<div class="text-center py-6 text-sm text-gray-500">No orders in fulfillment queue right now.</div>`;
-        return;
-      }
-
-      el.innerHTML = state.orders.map((o) => `
-        <div class="rounded-xl border border-gray-200 p-3.5 bg-white space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-extrabold text-sm">${o.orderId}</span>
-              <span class="text-xs text-gray-500 ml-2">₹${o.totalAmount} • ${o.paymentMethod}${o.upiRef ? ` (${o.upiRef})` : ""}</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">${o.status}</span>
-          </div>
-          <div class="text-xs text-gray-700">
-            <strong>${o.customerName}</strong> • ${o.customerPhone} • ${o.deliveryAddress}
-          </div>
-          <div class="text-xs text-gray-600">
-            ${o.items.map((i) => `[${i.sku}] ${i.nameEn} ×${i.qty}`).join(" | ")}
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button onclick="updateOrderStatus('${o.orderId}', 'Packed')" class="px-3 py-1.5 rounded-lg bg-[#ffd814] text-xs font-bold">
-              Mark Packed
-            </button>
-            <button onclick="updateOrderStatus('${o.orderId}', 'Dispatched')" class="px-3 py-1.5 rounded-lg bg-[#232f3e] text-white text-xs font-bold">
-              Mark Dispatched
-            </button>
-            <button onclick="updateOrderStatus('${o.orderId}', 'Delivered')" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold">
-              Mark Delivered
-            </button>
-          </div>
-        </div>
-      `).join("");
-    };
-
-    async function loadLiveCatalog() {
-      const banner = document.getElementById("dbStatusText");
-      try {
-        const q = query(collection(db, "products"), where("shopId", "==", SHOP_ID));
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          const items = [];
-          snap.forEach((docSnap) => {
-            const d = docSnap.data();
-            items.push({
-              id: docSnap.id,
-              sku: d.sku || docSnap.id,
-              category: d.category || "Groceries",
-              emoji: d.emoji || "🛍️",
-              nameEn: d.nameEn || d.name || "Product",
-              nameHi: d.nameHi || d.name || "उत्पाद",
-              descEn: d.descEn || d.description || "",
-              descHi: d.descHi || d.description || "",
-              price: Number(d.price || 0),
-              unit: d.unit || "1 Unit"
-            });
-          });
-          state.products = items;
-          state.liveDb = true;
-          document.getElementById("modeBadge").textContent = "Firestore Connected";
-          banner.textContent = `Connected to Firestore (rauta-royal-mart • ${items.length} live products).`;
-          renderCategories();
-          renderCatalog();
-          return;
-        }
-        banner.textContent = "Firestore connected (rauta-royal-mart). Showing starter catalog until live products are added.";
-      } catch (e) {
-        banner.textContent = "Starter catalog active. Connect/publish Firestore rules & hosting for full live sync.";
-      }
-    }
-
-    renderCategories();
-    renderCatalog();
-    updateCartBadges();
-    loadLiveCatalog();
-  </script>
-</body>
-</html>
+      { id: "RRM-101", sku: "RRM-101", category: "Groceries", mrp: 699, rating: "4.9", sold: "1.2k+", emoji: "🌾", imageUrl: "", nameEn: "Royal Aged Basmati Rice (5 kg)", nameHi: "रॉयल बासमती चावल (5 किलो)", descEn: "Long-grain aromatic rice for daily & festive meals.", descHi: "रोज़ाना और खास भोजन के लिए खुशबूदार लंबे दाने वाले चावल।", price: 540, unit: "5 kg Bag" },
+      { id: "RRM-102", sku: "RRM-102", category: "Oils & Spices", mrp: 225, rating: "4.8", sold: "2.4k+", emoji: "🫙", imageUrl: "", nameEn: "Cold-Pressed Mustard Oil (1 L)", nameHi: "कच्ची घानी सरसों तेल (1 लीटर)", descEn: "Pure first-press mustard oil with rich aroma.", descHi: "शुद्ध कच्ची घानी सरसों का तेल तेज़ स्वाद के साथ।", price: 175, unit: "1 L Bottle" },
+      { id: "RRM-103", sku: "RRM-103", category: "Groceries", mrp: 210, rating: "4.7", sold: "890+", emoji: "🫘", imageUrl: "", nameEn: "Premium Toor Dal / Arhar (1 kg)", nameHi: "प्रीमियम अरहर दाल (1 किलो)", descEn: "Unpolished high-protein lentils for everyday dal.", descHi: "रोज़ की दाल के लिए उच्च प्रोटीन वाली अरहर दाल।", price: 165, unit: "1 kg Pack" },
+      { id: "RRM-104", sku: "RRM-104", category: "Oils & Spices", mrp: 199, rating: "4.9", sold: "1.6k+", emoji: "🌶️", imageUrl: "", nameEn: "Royal Turmeric & Chili Combo", nameHi: "हल्दी और लाल मिर्च पाउडर कॉम्बो"
